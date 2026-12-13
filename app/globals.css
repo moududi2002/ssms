@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   Social Solvency Human Society — Theme tokens
+   লগোর ডার্ক ফরেস্ট গ্রিন + সোনালি, ক্লাসিক চ্যারিটি থিম
+   ========================================================== */
+@theme {
+  --color-brand: #1d5230;
+  --color-brand-dark: #164125;
+  --color-brand-deep: #0f2e1a;
+  --color-brand-foot: #12341f;
+  --color-brand-soft: #eaf1e8;
+  --color-gold: #d9a42a;
+  --color-leaf: #7cbf2a;
+  --color-gold-dark: #a97c14;
+  --color-gold-light: #f0c75a;
+  --color-cream: #f6f3ea;
+  --color-line: #ddd8c8;
+  --color-ink: #222222;
+  --color-muted: #666666;
+  --color-danger: #a8322a;
+
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
+  --font-head: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+
+  --animate-tick: tick 40s linear infinite;
+  --animate-fade: fade 0.7s ease;
+  --animate-pop: pop 0.2s ease;
+
+  @keyframes tick {
+    to { transform: translateX(-100%); }
+  }
+  @keyframes fade {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { transform: translateY(12px); opacity: 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--color-ink);
+    background: var(--color-cream);
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-head);
+    color: var(--color-brand-dark);
+    line-height: 1.35;
+    font-weight: 700;
+  }
+  a { color: var(--color-brand); }
+  a:hover { color: var(--color-gold-dark); }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { max-width: 1170px; margin-inline: auto; padding-inline: 15px; }
+
+  .bg-pattern {
+    background-color: var(--color-brand);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M40 4l10 26 26 10-26 10-10 26-10-26L4 40l26-10z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Cpath d='M0 0l20 20M80 0L60 20M0 80l20-20M80 80L60 60'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Buttons — চৌকো, পুরনো ওয়ার্ডপ্রেস থিমের মতো */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 2px solid var(--color-brand); background: var(--color-brand); color: #fff;
+    padding: 8px 22px; font-weight: 600; font-size: 15px; line-height: 1.5;
+    border-radius: 2px; transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--color-brand-dark); border-color: var(--color-brand-dark); color: #fff; }
+  .btn-gold { background: var(--color-gold); border-color: var(--color-gold); }
+  .btn-gold:hover { background: var(--color-gold-dark); border-color: var(--color-gold-dark); }
+  .btn-line { background: transparent; color: var(--color-brand); }
+  .btn-line:hover { background: var(--color-brand); color: #fff; }
+  .btn-white { background: transparent; border-color: #fff; color: #fff; }
+  .btn-white:hover { background: #fff; color: var(--color-brand); border-color: #fff; }
+  .btn-red { background: var(--color-danger); border-color: var(--color-danger); }
+  .btn-red:hover { background: #86251f; border-color: #86251f; }
+  .btn-sm { padding: 3px 12px; font-size: 14px; border-width: 1px; }
+  .btn:disabled { opacity: .55; }
+
+  /* Form */
+  .input {
+    width: 100%; border: 1px solid #cfc9b6; background: #fff; padding: 8px 12px;
+    font-size: 15px; color: #222; outline: none; border-radius: 0;
+  }
+  .input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 2px rgb(29 82 48 / .14); }
+  .input.err { border-color: var(--color-danger); background: #fffafa; }
+  .label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 4px; color: #333; }
+
+  /* Widget (sidebar box) */
+  .widget-title {
+    background: var(--color-brand); color: #fff; font-family: var(--font-head);
+    font-size: 17px; padding: 9px 16px; border-bottom: 3px solid var(--color-gold); margin: 0;
+  }
+
+  /* Data table */
+  .tbl { width: 100%; border-collapse: collapse; background: #fff; font-size: 15px; }
+  .tbl th, .tbl td { border: 1px solid var(--color-line); padding: 8px 12px; text-align: left; vertical-align: top; }
+  .tbl th { background: var(--color-brand); color: #fff; font-weight: 600; white-space: nowrap; }
+  .tbl tr:nth-child(even) td { background: #fbfaf5; }
+  .tbl .num { text-align: right; white-space: nowrap; }
+
+  /* ◆ ornament divider */
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--color-gold); font-size: 11px; }
+  .ornament::before, .ornament::after { content: ""; width: 60px; height: 1px; background: currentColor; }
+
+  .check-list li { position: relative; padding: 4px 0 4px 28px; }
+  .check-list li::before {
+    content: "✓"; position: absolute; left: 0; top: 7px; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--color-brand); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center;
+  }
+
+  .prose-bn p { margin-bottom: 1em; }
+  .prose-bn ul { list-style: disc; padding-left: 22px; margin-bottom: 1em; }
+  .prose-bn ol { list-style: decimal; padding-left: 22px; margin-bottom: 1em; }
+  .prose-bn h3 { font-size: 19px; margin: 1em 0 .4em; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
